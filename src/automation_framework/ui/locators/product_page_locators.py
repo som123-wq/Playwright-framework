@@ -42,6 +42,8 @@ class ProductPageLocators:
             ".features_items h2.title"
         )
 
+        self.page_links: Locator = page.locator("a[href]")
+
     def product_name(self,name: str) -> Locator:
         return self._page.get_by_text(
             name,
