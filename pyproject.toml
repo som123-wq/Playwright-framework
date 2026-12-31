@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Playwright-prod-framework"
+version = "0.1.0"
+description = "Scalable Playwright Python UI and API automation framework"
+requires-python = ">=3.11"
+
+dependencies = [
+    "playwright",
+    "pytest",
+    "pytest-playwright",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest-xdist",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+
+addopts = [
+    "-ra",
+    "--strict-markers",
+]
+
+markers = [
+    "smoke: critical application and framework checks",
+    "regression: complete functional regression suite",
+]
