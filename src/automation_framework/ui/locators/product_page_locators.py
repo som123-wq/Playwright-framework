@@ -22,13 +22,24 @@ class ProductPageLocators:
             exact = True,
         )
 
-        self.view_product_links: Locator = page.get_by_role(
-            "link",
-            name = "View Product",
+        self.category_heading: Locator = page.get_by_role(
+            "heading",
+            name = "Category",
+            exact = True,
         )
+
+        self.category_panel: Locator = page.locator("#accordian")
 
         self.product_names: Locator = page.locator(
             ".features_items .productinfo p"
+        )
+
+        self.view_product_links: Locator = page.locator(
+            ".features_items a[href^='/product_details/']"
+        )
+
+        self.category_products_heading: Locator = page.locator(
+            ".features_items h2.title"
         )
 
         self.page_links: Locator = page.locator("a[href]")
@@ -38,3 +49,14 @@ class ProductPageLocators:
             name,
             exact = True,
         ).first
+
+    def category_section(self, category_name: str) -> Locator:
+        return self.category_panel.locator(
+            f'a[href="#{category_name}"]'
+        )
+
+    def category_subcategory_panel(self, category_name: str) -> Locator:
+        return self._page.locator(f"#{category_name}")
+
+    def category_link(self, path: str) -> Locator:
+        return self.category_panel.locator(f'a[href="{path}"]')
