@@ -1,5 +1,6 @@
 from playwright.sync_api import Locator, Page
 from automation_framework.ui.locators.header_locators import(HeaderLocators,)
+from automation_framework.ui.pages.cart_page import CartPage
 from automation_framework.ui.pages.signup_login_page import (SignupLoginPage)
 
 class HeaderComponents:
@@ -12,6 +13,10 @@ class HeaderComponents:
 
     def click_test_cases(self) -> None:
         self._locators.test_cases_link.click()
+
+    def open_cart(self) -> CartPage:
+        self._locators.cart_link.click()
+        return CartPage(self._page)
 
     @property
     def signup_login_link(self) -> Locator:

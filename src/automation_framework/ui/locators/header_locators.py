@@ -22,6 +22,11 @@ class HeaderLocators:
             "link",
             name = "Test Cases",
         )
+
+        self.cart_link: Locator = header.get_by_role(
+            "link",
+            name = "Cart",
+        )
         self.logout_link = (
             page.get_by_role("banner")
             .get_by_role(

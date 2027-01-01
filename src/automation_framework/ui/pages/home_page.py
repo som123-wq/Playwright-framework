@@ -25,8 +25,10 @@ class HomePage:
 
     def open_products(self) -> ProductPage:
         self.header.click_products()
-
-        return ProductPage(self._page)
+        self._page.wait_for_url("**/products")
+        products_page = ProductPage(self._page)
+        products_page.dismiss_overlays()
+        return products_page
 
     # @property
     # def signup_login_link(self) -> Locator:
