@@ -43,6 +43,9 @@ class ProductPageLocators:
         self.product_cards: Locator = page.locator(
             ".features_items .product-image-wrapper"
         )
+        self.listing_quantity_inputs: Locator = page.locator(
+            ".features_items input"
+        )
 
         self.product_names: Locator = page.locator(
             ".features_items .productinfo p"

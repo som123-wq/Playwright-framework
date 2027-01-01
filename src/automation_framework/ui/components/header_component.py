@@ -15,8 +15,31 @@ class HeaderComponents:
         self._locators.test_cases_link.click()
 
     def open_cart(self) -> CartPage:
+        self._hide_ad_overlays()
         self._locators.cart_link.click()
-        return CartPage(self._page)
+        self._page.wait_for_url("**/view_cart")
+        cart_page = CartPage(self._page)
+        cart_page.dismiss_overlays()
+        return cart_page
+
+    def _hide_ad_overlays(self) -> None:
+        self._page.evaluate(
+            """() => {
+                const selectors = [
+                    'iframe[id^="aswift"]',
+                    'iframe[title="Advertisement"]',
+                    'ins.adsbygoogle',
+                    '.adsbygoogle',
+                    '#google_vignette',
+                    'div[id^="google_ads"]',
+                ];
+                document.querySelectorAll(selectors.join(',')).forEach((element) => {
+                    element.style.setProperty('display', 'none', 'important');
+                    element.style.setProperty('visibility', 'hidden', 'important');
+                    element.style.setProperty('pointer-events', 'none', 'important');
+                });
+            }"""
+        )
 
     @property
     def signup_login_link(self) -> Locator:

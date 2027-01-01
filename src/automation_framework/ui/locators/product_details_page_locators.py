@@ -25,3 +25,13 @@ class ProductDetailsPageLocators:
             "button",
             name="Add to cart",
         )
+        self.cart_modal: Locator = page.locator("#cartModal")
+        self.cart_modal_added_heading: Locator = page.locator(
+            "#cartModal"
+        ).get_by_role("heading", name="Added!")
+        self.view_cart_link: Locator = page.locator(
+            "#cartModal a[href='/view_cart']"
+        )
+        self.continue_shopping_button: Locator = page.locator(
+            "#cartModal"
+        ).get_by_role("button", name="Continue Shopping")

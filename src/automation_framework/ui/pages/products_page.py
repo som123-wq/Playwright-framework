@@ -112,7 +112,9 @@ class ProductPage:
     def open_cart_from_modal(self) -> CartPage:
         self._click(self._locators.view_cart_link)
         self._page.wait_for_url("**/view_cart")
-        return CartPage(self._page)
+        cart_page = CartPage(self._page)
+        cart_page.dismiss_overlays()
+        return cart_page
 
     def open_product_details(self, href: str) -> ProductDetailsPage:
         product_link = self._page.locator(
@@ -265,6 +267,10 @@ class ProductPage:
     @property
     def product_cards(self) -> Locator:
         return self._locators.product_cards
+
+    @property
+    def listing_quantity_inputs(self) -> Locator:
+        return self._locators.listing_quantity_inputs
 
     @property
     def view_product_links(self) -> Locator:
