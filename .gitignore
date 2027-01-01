@@ -7,6 +7,11 @@ __pycache__/
 test-results/
 allure-results/
 allure-report/
+test_reports/*
+!test_reports/.gitkeep
+tools/allure/
+tools/jdk/
+tools/*.zip
 
 .env
 .env.*

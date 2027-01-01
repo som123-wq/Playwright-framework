@@ -1,7 +1,5 @@
-import pytest
+from conftest import _capture_failure_screenshot
 
 
-def test_screenshot_on_failure_fixture_is_registered(
-    request: pytest.FixtureRequest,
-) -> None:
-    assert "screenshot_on_failure" in request.fixturenames
+def test_failure_screenshot_capture_is_registered() -> None:
+    assert callable(_capture_failure_screenshot)

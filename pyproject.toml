@@ -12,6 +12,7 @@ dependencies = [
     "playwright",
     "pytest",
     "pytest-playwright",
+    "allure-pytest",
 ]
 
 [project.optional-dependencies]
