@@ -95,7 +95,6 @@ def screenshot_on_failure(
             screenshot_dir = request.config.rootpath / screenshot_dir
     else:
         screenshot_dir = request.config.rootpath / "test-results" / "screenshots"
-    screenshot_dir.mkdir(parents=True, exist_ok=True)
 
     captured_at = datetime.now().astimezone()
     date_part = f"{captured_at.year:04d}{captured_at.month:02d}{captured_at.day:02d}"
@@ -123,6 +122,7 @@ def screenshot_on_failure(
     failed_report = call_report or setup_report
 
     try:
+        screenshot_dir.mkdir(parents=True, exist_ok=True)
         page.screenshot(path=str(screenshot_path), full_page=True)
     except (OSError, PlaywrightError) as error:
         if failed_report is not None:
